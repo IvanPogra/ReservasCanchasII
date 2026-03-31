@@ -1,0 +1,139 @@
+﻿<%@ Page Title="Reservas de Canchas Deportivas" Language="vb" AutoEventWireup="false" MasterPageFile="~/Site.Master" CodeBehind="Reservas.aspx.vb" Inherits="ReservasCanchasII.Reservas" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
+
+    <link href="Css/Estilos.css" rel="stylesheet" type="text/css" />
+
+    <div class="container">
+
+        <h2 class="titulo">Reserva de Canchas</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <asp:Label Text="Nombre:" runat="server" />
+                <asp:TextBox ID="txtNombre" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Primer Apellido:" runat="server" />
+                <asp:TextBox ID="txtApellido1" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Segundo Apellido:" runat="server" />
+                <asp:TextBox ID="txtApellido2" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Teléfono:" runat="server" />
+                <asp:TextBox ID="txtTelefono" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Email:" runat="server" />
+                <asp:TextBox ID="txtEmail" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Fecha:" runat="server" />
+                <asp:TextBox ID="txtFecha" runat="server" TextMode="Date" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Hora Inicio:" runat="server" />
+                <asp:TextBox ID="txtHoraInicio" runat="server" TextMode="Time" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Hora Fin:" runat="server" />
+                <asp:TextBox ID="txtHoraFin" runat="server" TextMode="Time" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Duración:" runat="server" />
+                <asp:TextBox ID="txtDuracion" runat="server" CssClass="input" />
+            </div>
+
+            <div>
+                <asp:Label Text="Tipo Juego" runat="server" />
+                <asp:DropDownList ID="ddlJuego" runat="server" CssClass="input"
+                    AutoPostBack="True" OnSelectedIndexChanged="CalcularMonto">
+                    <asp:ListItem>Fut5</asp:ListItem>
+                    <asp:ListItem>Fut6</asp:ListItem>
+                    <asp:ListItem>Fut9</asp:ListItem>
+                    <asp:ListItem>Fut11</asp:ListItem>
+                    <asp:ListItem>Baloncesto</asp:ListItem>
+                    <asp:ListItem>Tennis</asp:ListItem>
+                    <asp:ListItem>Padel</asp:ListItem>
+                    <asp:ListItem>Voleybol</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+
+            <div>
+                <asp:Label Text="Tipo Cancha" runat="server" />
+                <asp:DropDownList ID="ddlCancha" runat="server" CssClass="input">
+                    <asp:ListItem>Natural</asp:ListItem>
+                    <asp:ListItem>Sintética</asp:ListItem>
+                    <asp:ListItem>Panchel</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+
+            <div>
+                <asp:Label Text="Tipo Día" runat="server" />
+                <asp:DropDownList ID="ddlDia" runat="server" CssClass="input">
+                    <asp:ListItem>Día</asp:ListItem>
+                    <asp:ListItem>Noche</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+
+            <div>
+                <asp:Label Text="Tipo Pago" runat="server" />
+                <asp:DropDownList ID="ddlPago" runat="server" CssClass="input">
+                    <asp:ListItem>Efectivo</asp:ListItem>
+                    <asp:ListItem>Tarjeta</asp:ListItem>
+                    <asp:ListItem>Sinpe</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+
+            <div>
+                <asp:Label Text="Monto Cancha:" runat="server" />
+                <asp:TextBox ID="txtMontoCancha" runat="server" CssClass="input" ReadOnly="True" />
+            </div>
+
+            <div>
+                <asp:Label Text="Monto Pago:" runat="server" />
+                <asp:TextBox ID="txtMontoPago" runat="server" CssClass="input" />
+            </div>
+
+        </div>
+
+        <br />
+
+        <asp:Button ID="btnGuardar" runat="server" Text="Guardar" CssClass="btn" OnClick="btnGuardar_Click" />
+        <asp:Button ID="btnConsultar" runat="server" Text="Consultar" CssClass="btn" OnClick="Consultar_Click" />
+        <asp:Button ID="btnLimpiar" runat="server" Text="Limpiar" CssClass="btn" OnClick="btnLimpiar_Click" />
+
+        <br />
+        <br />
+
+        <asp:GridView ID="gvReservas" runat="server"
+            AutoGenerateColumns="False"
+            DataKeyNames="Id"
+            AutoGenerateDeleteButton="True"
+            OnRowDeleting="gvReservas_RowDeleting">
+
+            <Columns>
+                <asp:BoundField DataField="Id" HeaderText="ID" />
+                <asp:BoundField DataField="Nombre" HeaderText="Nombre" />
+                <asp:BoundField DataField="Apellido1" HeaderText="Apellido1" />
+                <asp:BoundField DataField="Apellido2" HeaderText="Apellido2" />
+                <asp:BoundField DataField="Telefono" HeaderText="Teléfono" />
+                <asp:BoundField DataField="MontoPago" HeaderText="Monto Pago" />
+            </Columns>
+
+        </asp:GridView>
+
+    </div>
+
+</asp:Content>

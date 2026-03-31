@@ -1,0 +1,110 @@
+﻿/* ESTILO GENERAL*/
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    margin: 0;
+    padding: 0;
+}
+
+/* CONTENEDOR */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+/*  TITULOS */
+.titulo {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/*  TARJETAS  */
+.card {
+    background: #f9fbfd;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #4facfe;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+/* GRID FORMULARIO */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+/* INPUTS */
+.input, input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+    .input:focus, input:focus, select:focus {
+        border-color: #4facfe;
+        box-shadow: 0px 0px 5px rgba(79,172,254,0.5);
+        outline: none;
+    }
+
+/* BOTONES */
+.btn {
+    padding: 12px 25px;
+    margin: 8px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Efecto de brillo al pasar el mouse */
+    .btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255,255,255,0.3);
+        transition: left 0.4s ease-in-out;
+    }
+
+    .btn:hover::after {
+        left: 100%;
+    }
+
+/* Colores personalizados */
+.btn-guardar {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+}
+
+.btn-consultar {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+.btn-limpiar {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: black;
+}
+
+/* Hover efecto general */
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 12px rgba(0,0,0,0.2);
+}
